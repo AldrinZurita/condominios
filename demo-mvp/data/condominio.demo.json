@@ -1,0 +1,1043 @@
+{
+  "condominio": {
+    "nombre": "Condominio Demo",
+    "ciudad": "Cochabamba",
+    "tipo": "barrio_cerrado",
+    "zona_horaria": "America/La_Paz",
+    "horario_admin": "Lun-Vie 08:30-18:30"
+  },
+  "contactos": {
+    "caseta": {
+      "nombre": "Caseta principal",
+      "telefono": "+59170000100",
+      "horario": "24h"
+    },
+    "admin": {
+      "nombre": "Lic. Patricia Rojas",
+      "telefono": "+59170000200",
+      "horario": "Lun-Vie 08:30-18:30"
+    },
+    "directiva": {
+      "nombre": "Sr. Óscar Gutiérrez",
+      "telefono": "+59170000300",
+      "cargo": "Presidente de la directiva"
+    },
+    "mantenimiento": null
+  },
+  "ruteo": {
+    "visitas": "caseta",
+    "paquetes": "caseta",
+    "tecnicos": "caseta",
+    "pedidos": "caseta",
+    "emergencias": "caseta",
+    "seguridad": "caseta",
+    "acceso": "caseta",
+    "reservas": "caseta",
+    "reservas_aprobacion": "admin",
+    "reclamos": "admin",
+    "mantenimiento": "admin",
+    "expensas": "admin",
+    "reglamento": "admin",
+    "conflictos": "admin",
+    "asamblea": "directiva",
+    "otro": "admin"
+  },
+  "politicas": {
+    "delivery_sube": false,
+    "bloqueo_por_mora": true,
+    "dias_aviso_paquete": 3
+  },
+  "expensas": {
+    "monto_mensual": 350,
+    "moneda": "Bs",
+    "como_pagar": "Transferencia o QR a la cuenta del condominio: Banco Ejemplo, cuenta 1234567890 a nombre de Condominio Demo (dato de demo). Envía tu comprobante por aquí y la administración lo valida."
+  },
+  "emergencias": {
+    "policia": "110",
+    "bomberos": "119",
+    "ambulancia": "118"
+  },
+  "areas": [
+    {
+      "nombre": "Churrasquera 1",
+      "reservable": true,
+      "modo": "bloques",
+      "bloques": [
+        "12:00-17:00",
+        "19:00-23:00"
+      ],
+      "max_invitados": 20,
+      "costo": 0,
+      "garantia": 0,
+      "aprobacion": "automatica",
+      "anticipacion_min_horas": 24,
+      "max_reservas_por_unidad_mes": 2,
+      "reglas": "Dejar limpio al terminar. Música hasta las 23:00."
+    },
+    {
+      "nombre": "Churrasquera 2",
+      "reservable": true,
+      "modo": "bloques",
+      "bloques": [
+        "12:00-17:00",
+        "19:00-23:00"
+      ],
+      "max_invitados": 20,
+      "costo": 0,
+      "garantia": 0,
+      "aprobacion": "automatica",
+      "anticipacion_min_horas": 24,
+      "max_reservas_por_unidad_mes": 2,
+      "reglas": "Dejar limpio al terminar. Música hasta las 23:00."
+    },
+    {
+      "nombre": "Salón de eventos",
+      "reservable": true,
+      "modo": "bloques",
+      "bloques": [
+        "10:00-18:00",
+        "19:00-02:00"
+      ],
+      "max_invitados": 60,
+      "costo": 300,
+      "garantia": 500,
+      "aprobacion": "automatica",
+      "anticipacion_min_horas": 48,
+      "max_reservas_por_unidad_mes": 1,
+      "reglas": "Alquiler Bs 300 + garantía Bs 500 (se devuelve si el salón queda en buen estado). Se coordina el pago con la administración antes del evento."
+    },
+    {
+      "nombre": "Cancha de fútbol",
+      "reservable": true,
+      "modo": "turnos",
+      "horario": "08:00-22:00",
+      "duracion_turno": 60,
+      "max_invitados": 22,
+      "costo": 0,
+      "garantia": 0,
+      "aprobacion": "automatica",
+      "anticipacion_min_horas": 2,
+      "max_reservas_por_unidad_mes": 8,
+      "reglas": "Turnos de 1 hora. Solo calzado deportivo."
+    },
+    {
+      "nombre": "Piscina",
+      "reservable": false,
+      "horario": "Mar-Dom 09:00-20:00",
+      "reglas": "Prohibido vidrio. Máximo 4 invitados por unidad. Niños menores de 12 años con un adulto."
+    },
+    {
+      "nombre": "Gimnasio",
+      "reservable": false,
+      "horario": "Lun-Dom 06:00-22:00",
+      "reglas": "Uso libre para residentes. Secar las máquinas después de usarlas."
+    }
+  ],
+  "servicios_externos": {
+    "horarios": [
+      {
+        "dias": "Lun-Vie",
+        "desde": "09:00",
+        "hasta": "12:00"
+      },
+      {
+        "dias": "Lun-Vie",
+        "desde": "14:30",
+        "hasta": "17:30"
+      }
+    ],
+    "duracion_franja_min": 60,
+    "max_por_franja": 1,
+    "requisitos": "Presentar credencial de la empresa en caseta.",
+    "tipos": [
+      "lectura de medidores (ELFEC, SEMAPA)",
+      "mantenimiento",
+      "fumigación",
+      "instalaciones (internet/TV/gas)",
+      "proveedores"
+    ]
+  },
+  "unidades": [
+    {
+      "id": "Mz 1 - Casa 1",
+      "residentes": [
+        {
+          "nombre": "Mariela Quiroga",
+          "telefono": "+59171001001",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 2",
+      "residentes": [
+        {
+          "nombre": "Rodrigo Saavedra",
+          "telefono": "+59171001002",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Ana Saavedra",
+          "telefono": "+59171101002",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 3",
+      "residentes": [
+        {
+          "nombre": "Carla Vargas",
+          "telefono": "+59170000001",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      },
+      "demo_chat": true
+    },
+    {
+      "id": "Mz 1 - Casa 4",
+      "residentes": [
+        {
+          "nombre": "Paola Arce",
+          "telefono": "+59171001004",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 5",
+      "residentes": [
+        {
+          "nombre": "Fernando Rocha",
+          "telefono": "+59171001005",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 350,
+        "meses": 1
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 6",
+      "residentes": [
+        {
+          "nombre": "Daniela Vaca",
+          "telefono": "+59171001006",
+          "rol": "inquilino"
+        },
+        {
+          "nombre": "Ana Vaca",
+          "telefono": "+59171101006",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 7",
+      "residentes": [
+        {
+          "nombre": "Marcelo Antezana",
+          "telefono": "+59171001007",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 8",
+      "residentes": [
+        {
+          "nombre": "Gabriela Montaño",
+          "telefono": "+59171001008",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "María Montaño",
+          "telefono": "+59171101008",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 9",
+      "residentes": [
+        {
+          "nombre": "Sergio Claros",
+          "telefono": "+59171001009",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 10",
+      "residentes": [
+        {
+          "nombre": "Valeria Rojas",
+          "telefono": "+59171001010",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Elena Rojas",
+          "telefono": "+59171101010",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 11",
+      "residentes": [
+        {
+          "nombre": "Andrés Terrazas",
+          "telefono": "+59171001011",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 350,
+        "meses": 1
+      }
+    },
+    {
+      "id": "Mz 1 - Casa 12",
+      "residentes": [
+        {
+          "nombre": "Carolina Paz",
+          "telefono": "+59171001012",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 1",
+      "residentes": [
+        {
+          "nombre": "Luis Fernando Soria",
+          "telefono": "+59171002001",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 2",
+      "residentes": [
+        {
+          "nombre": "Natalia Guzmán",
+          "telefono": "+59171002002",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Elena Guzmán",
+          "telefono": "+59171102002",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 3",
+      "residentes": [
+        {
+          "nombre": "Javier Céspedes",
+          "telefono": "+59171002003",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 4",
+      "residentes": [
+        {
+          "nombre": "Silvia Orellana",
+          "telefono": "+59171002004",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 5",
+      "residentes": [
+        {
+          "nombre": "Ricardo Villarroel",
+          "telefono": "+59171002005",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "José Villarroel",
+          "telefono": "+59171102005",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 6",
+      "residentes": [
+        {
+          "nombre": "Ximena Salazar",
+          "telefono": "+59171002006",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 7",
+      "residentes": [
+        {
+          "nombre": "Jorge Mamani",
+          "telefono": "+59170000002",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 700,
+        "meses": 2
+      },
+      "demo_chat": true
+    },
+    {
+      "id": "Mz 2 - Casa 8",
+      "residentes": [
+        {
+          "nombre": "Diego Camacho",
+          "telefono": "+59171002008",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 9",
+      "residentes": [
+        {
+          "nombre": "Patricia Ledezma",
+          "telefono": "+59171002009",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Lucas Ledezma",
+          "telefono": "+59171102009",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 10",
+      "residentes": [
+        {
+          "nombre": "Martín Zambrana",
+          "telefono": "+59171002010",
+          "rol": "inquilino"
+        },
+        {
+          "nombre": "María Zambrana",
+          "telefono": "+59171102010",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 11",
+      "residentes": [
+        {
+          "nombre": "Lorena Heredia",
+          "telefono": "+59171002011",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "María Heredia",
+          "telefono": "+59171102011",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 2 - Casa 12",
+      "residentes": [
+        {
+          "nombre": "Óscar Pinto",
+          "telefono": "+59171002012",
+          "rol": "inquilino"
+        },
+        {
+          "nombre": "Elena Pinto",
+          "telefono": "+59171102012",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 1",
+      "residentes": [
+        {
+          "nombre": "Mónica Siles",
+          "telefono": "+59171003001",
+          "rol": "inquilino"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 2",
+      "residentes": [
+        {
+          "nombre": "Alejandro Gutiérrez",
+          "telefono": "+59171003002",
+          "rol": "inquilino"
+        },
+        {
+          "nombre": "José Gutiérrez",
+          "telefono": "+59171103002",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 3",
+      "residentes": [
+        {
+          "nombre": "Verónica Aguilar",
+          "telefono": "+59171003003",
+          "rol": "inquilino"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 4",
+      "residentes": [
+        {
+          "nombre": "Hugo Encinas",
+          "telefono": "+59171003004",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Lucas Encinas",
+          "telefono": "+59171103004",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 5",
+      "residentes": [
+        {
+          "nombre": "Claudia Ferrufino",
+          "telefono": "+59171003005",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 6",
+      "residentes": [
+        {
+          "nombre": "Pablo Mercado",
+          "telefono": "+59171003006",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 7",
+      "residentes": [
+        {
+          "nombre": "Fabiola Torrico",
+          "telefono": "+59171003007",
+          "rol": "inquilino"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 350,
+        "meses": 1
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 8",
+      "residentes": [
+        {
+          "nombre": "Iván Prado",
+          "telefono": "+59171003008",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Ana Prado",
+          "telefono": "+59171103008",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 9",
+      "residentes": [
+        {
+          "nombre": "Rocío Balderrama",
+          "telefono": "+59171003009",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "José Balderrama",
+          "telefono": "+59171103009",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 10",
+      "residentes": [
+        {
+          "nombre": "Eduardo Cuéllar",
+          "telefono": "+59171003010",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 11",
+      "residentes": [
+        {
+          "nombre": "Sandra Medina",
+          "telefono": "+59171003011",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 3 - Casa 12",
+      "residentes": [
+        {
+          "nombre": "Lucía Fernández",
+          "telefono": "+59170000003",
+          "rol": "inquilino"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      },
+      "demo_chat": true
+    },
+    {
+      "id": "Mz 4 - Casa 1",
+      "residentes": [
+        {
+          "nombre": "Gonzalo Peredo",
+          "telefono": "+59171004001",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 2",
+      "residentes": [
+        {
+          "nombre": "Karen Alvarado",
+          "telefono": "+59171004002",
+          "rol": "inquilino"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 3",
+      "residentes": [
+        {
+          "nombre": "René Mendoza",
+          "telefono": "+59171004003",
+          "rol": "inquilino"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 350,
+        "meses": 1
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 4",
+      "residentes": [
+        {
+          "nombre": "Jimena Lozada",
+          "telefono": "+59171004004",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 1400,
+        "meses": 4
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 5",
+      "residentes": [
+        {
+          "nombre": "Roberto Galarza",
+          "telefono": "+59171004005",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "José Galarza",
+          "telefono": "+59171104005",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 6",
+      "residentes": [
+        {
+          "nombre": "Cecilia Montes",
+          "telefono": "+59171004006",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 350,
+        "meses": 1
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 7",
+      "residentes": [
+        {
+          "nombre": "Mauricio Ayala",
+          "telefono": "+59171004007",
+          "rol": "inquilino"
+        },
+        {
+          "nombre": "María Ayala",
+          "telefono": "+59171104007",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 8",
+      "residentes": [
+        {
+          "nombre": "Tatiana Ríos",
+          "telefono": "+59171004008",
+          "rol": "inquilino"
+        },
+        {
+          "nombre": "Carlos Ríos",
+          "telefono": "+59171104008",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 9",
+      "residentes": [
+        {
+          "nombre": "Wilson Choque",
+          "telefono": "+59171004009",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "Elena Choque",
+          "telefono": "+59171104009",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 10",
+      "residentes": [
+        {
+          "nombre": "Adriana Fuentes",
+          "telefono": "+59171004010",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 11",
+      "residentes": [
+        {
+          "nombre": "Franz Rivero",
+          "telefono": "+59171004011",
+          "rol": "propietario"
+        },
+        {
+          "nombre": "María Rivero",
+          "telefono": "+59171104011",
+          "rol": "autorizado"
+        }
+      ],
+      "expensas": {
+        "estado": "en_mora",
+        "saldo": 1400,
+        "meses": 4
+      }
+    },
+    {
+      "id": "Mz 4 - Casa 12",
+      "residentes": [
+        {
+          "nombre": "Liliana Zurita",
+          "telefono": "+59171004012",
+          "rol": "propietario"
+        }
+      ],
+      "expensas": {
+        "estado": "al_dia",
+        "saldo": 0,
+        "meses": 0
+      }
+    }
+  ],
+  "faq": [
+    {
+      "p": "¿Se permiten mascotas?",
+      "r": "Sí, con correa en las áreas comunes y recogiendo sus desechos. Perros de razas de cuidado, con bozal. Las mascotas no pueden entrar a la piscina ni al gimnasio."
+    },
+    {
+      "p": "¿Cuál es el horario de la piscina?",
+      "r": "Martes a domingo de 09:00 a 20:00. Los lunes se cierra por mantenimiento."
+    },
+    {
+      "p": "¿Pueden mis invitados usar la piscina?",
+      "r": "Sí, máximo 4 invitados por unidad y siempre acompañados por un residente. Niños menores de 12 años con un adulto. Prohibido vidrio."
+    },
+    {
+      "p": "¿Hasta qué hora se puede hacer ruido o poner música?",
+      "r": "Hasta las 23:00. Después de esa hora se debe respetar el descanso de los vecinos; si hay ruidos molestos, avisa por aquí y caseta lo atiende."
+    },
+    {
+      "p": "¿Cómo hago una mudanza?",
+      "r": "Las mudanzas son de lunes a sábado de 08:00 a 18:00, avisando por este chat con 48 horas de anticipación (fecha, horario y placa del camión) para que caseta lo deje pasar."
+    },
+    {
+      "p": "¿Puedo hacer remodelaciones o trabajos en mi casa?",
+      "r": "Sí, avisando por este chat con anticipación. Trabajos ruidosos de lunes a viernes de 08:00 a 18:00 y sábados de 09:00 a 13:00. El personal de obra se registra en caseta con carnet y se retira el escombro por cuenta del propietario."
+    },
+    {
+      "p": "¿Qué días pasa la basura y dónde la dejo?",
+      "r": "El carro recolector pasa lunes, miércoles y viernes a las 07:00. La basura se deja en bolsas cerradas en el contenedor junto a caseta, desde la noche anterior."
+    },
+    {
+      "p": "¿Dónde estacionan mis visitas?",
+      "r": "En el parqueo de visitas junto a caseta (8 espacios, por orden de llegada). No se puede estacionar en las calles internas ni frente a garajes ajenos."
+    },
+    {
+      "p": "¿Cuál es el horario de la administración?",
+      "r": "Este chat atiende a toda hora como la administración. La Lic. Patricia Rojas está en oficina de lunes a viernes de 08:30 a 18:30. La caseta atiende 24 horas."
+    },
+    {
+      "p": "¿Cuánto es la expensa mensual y cómo se paga?",
+      "r": "La expensa es de Bs 350 al mes y vence el día 10. Se paga por transferencia o QR a la cuenta del condominio y se envía el comprobante por este chat. Con expensas en mora no se pueden reservar áreas comunes."
+    },
+    {
+      "p": "¿En qué horario pueden venir técnicos o proveedores (ELFEC, SEMAPA, internet, fumigación)?",
+      "r": "Los servicios externos se agendan de lunes a viernes de 09:00 a 12:00 y de 14:30 a 17:30, en franjas de 1 hora. Deben presentar credencial de la empresa en caseta. Se agendan por este chat."
+    },
+    {
+      "p": "¿Qué hago si perdí o encontré un objeto?",
+      "r": "Los objetos encontrados se entregan en caseta, que los guarda 30 días. Si perdiste algo, escribe aquí qué es y caseta revisa si lo tiene."
+    }
+  ],
+  "reglamento_texto": "Ruido y música permitidos hasta las 23:00. Las mascotas deben circular con correa en las áreas comunes y sus dueños deben recoger sus desechos. Las mudanzas se realizan de lunes a sábado de 08:00 a 18:00, avisando a la administración con 48 horas de anticipación. La velocidad máxima dentro del condominio es de 20 km/h. Toda visita debe registrarse en caseta con su carnet de identidad. Las áreas comunes deben dejarse limpias después de usarlas.",
+  "demo": {
+    "externos": [
+      {
+        "nombre": "Técnico ELFEC",
+        "telefono": "+59170000900"
+      },
+      {
+        "nombre": "Repartidor PedidosYa",
+        "telefono": "+59170000901"
+      }
+    ]
+  }
+}

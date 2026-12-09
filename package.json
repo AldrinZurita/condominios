@@ -1,0 +1,32 @@
+{
+  "name": "condominios-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend de producción del bot de condominios (TypeScript + Fastify + PostgreSQL)",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/servidor.ts",
+    "dev": "node --watch --env-file-if-exists=.env src/servidor.ts",
+    "tipos": "tsc --noEmit",
+    "db:migrar": "node --env-file-if-exists=.env db/migrar.ts",
+    "db:importar-demo": "node --env-file-if-exists=.env db/importar-demo.ts",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 db/pruebas/*.test.ts test/*.test.ts",
+    "carga": "node --env-file-if-exists=.env test/carga.ts",
+    "respaldo": "bash scripts/respaldo.sh"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@fastify/static": "^11.0.0",
+    "@google/genai": "^1.0.0",
+    "fastify": "^5.0.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.8.0"
+  }
+}

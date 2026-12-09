@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .acceso { width: min(360px, 92vw); padding: 28px; }
+    .acceso h1 { margin: 0 0 6px; font-size: 20px; }
+    .acceso p { margin: 0 0 18px; color: var(--texto-suave); font-size: 14px; }
+    .acceso input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); margin-bottom: 12px; }
+    .acceso .btn { width: 100%; justify-content: center; }
+    .acceso .error { color: var(--rojo-texto); font-size: 13px; min-height: 18px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <form class="tarjeta acceso" id="f">
+    <h1>Asistente de condominios</h1>
+    <p>Ingresa la clave de acceso para ver el simulador y el panel.</p>
+    <input type="password" id="clave" placeholder="Clave" autocomplete="current-password" autofocus required>
+    <button class="btn btn-primario" type="submit">Entrar</button>
+    <div class="error" id="error"></div>
+  </form>
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('error');
+      err.textContent = '';
+      try {
+        const r = await fetch('/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clave: document.getElementById('clave').value }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) location.href = '/panel.html'; else err.textContent = j.error || 'No se pudo entrar.';
+      } catch (x) { err.textContent = 'Sin conexión con el servidor.'; }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Postgres local para desarrollo: `docker compose up -d` y luego `npm run db:migrar`.
+# El contenedor se llama backend-condominios (conectarse: localhost:5433, base condo, usuario postgres).
+name: backend-condominios
+services:
+  db:
+    container_name: backend-condominios
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust   # solo desarrollo local
+      POSTGRES_DB: condo
+    ports: ["5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:

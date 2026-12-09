@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del condominio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23008069'/%3E%3Cpath d='M6 18V10l6-4 6 4v8h-4v-4h-4v4z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <div class="marca-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+      </div>
+      <div class="marca-texto">
+        <div class="marca-nombre" id="cond-nombre">Condominio</div>
+        <div class="marca-sub" id="cond-sub">Panel del condominio</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        Simulador
+      </a>
+      <a href="panel.html" class="activo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Panel
+      </a>
+    </nav>
+    <div class="barra-der">
+      <div class="estado-conexion" id="estado-conexion"><span class="punto"></span><span class="txt">Conectando…</span></div>
+      <button class="btn" id="btn-reset" title="Vuelve a sembrar los datos de demo y borra los mensajes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Reiniciar demo
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner">No se puede conectar con el servidor. Verifica que esté corriendo y recarga la página.</div>
+
+  <main class="panel-main">
+    <div class="panel-titulo">
+      <div>
+        <h1>Panel del condominio</h1>
+        <p id="hoy-texto">Todo lo que pasa por el asistente queda registrado aquí.</p>
+      </div>
+      <div class="actualizado"><span class="punto"></span><span id="actualizado">Actualizando…</span></div>
+    </div>
+
+    <section class="contadores">
+      <div class="contador">
+        <div class="contador-icono c-verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2 4.3-4"/></svg></div>
+        <div><div class="contador-valor" id="c-reservas">–</div><div class="contador-label">Reservas de hoy</div></div>
+      </div>
+      <div class="contador">
+        <div class="contador-icono c-azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8v6M14 11h6"/></svg></div>
+        <div><div class="contador-valor" id="c-visitas">–</div><div class="contador-label">Visitas esperadas</div></div>
+      </div>
+      <div class="contador">
+        <div class="contador-icono c-ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <div><div class="contador-valor" id="c-paquetes">–</div><div class="contador-label">Paquetes en caseta</div></div>
+      </div>
+      <div class="contador">
+        <div class="contador-icono c-rojo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <div><div class="contador-valor" id="c-tickets">–</div><div class="contador-label">Reclamos abiertos</div></div>
+      </div>
+    </section>
+
+    <!-- Asistente IA: el mismo bot de WhatsApp, hablando como administración -->
+    <section class="tarjeta" id="tarjeta-ia">
+      <div class="tarjeta-cab">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Asistente IA</h2>
+        <span class="tarjeta-nota" id="ia-nota">El mismo asistente que responde por WhatsApp</span>
+        <button class="btn btn-sm ia-limpiar" id="ia-limpiar" title="Oculta la conversación de esta pantalla (no borra nada del registro)">Limpiar pantalla</button>
+      </div>
+      <div class="ia-chat" id="ia-chat" aria-live="polite">
+        <div class="ia-vacio" id="ia-vacio">Escríbele como lo harías por WhatsApp: pregunta por reservas, expensas, visitas o pide un comunicado.</div>
+      </div>
+      <div class="ia-rapidos" id="ia-rapidos"></div>
+      <form class="ia-form" id="ia-form" autocomplete="off">
+        <input type="text" id="ia-texto" placeholder="Escribe un mensaje al asistente…" aria-label="Mensaje para el asistente" maxlength="2000">
+        <button class="btn btn-primario" type="submit" id="ia-enviar">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Expensas: se oculta si el backend no tiene GET /api/estado-cuentas -->
+    <section class="tarjeta" id="tarjeta-expensas" hidden>
+      <div class="tarjeta-cab">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>Expensas</h2>
+        <span class="tarjeta-nota">Estado de cuentas del condominio</span>
+      </div>
+      <div class="expensas" id="expensas"></div>
+    </section>
+
+    <section class="tarjeta">
+      <div class="tarjeta-cab">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Reservas de la semana</h2>
+        <div class="leyenda">
+          <span><i style="background:#1fa463"></i>Confirmada</span>
+          <span><i style="background:#f2a516"></i>Pendiente de aprobación</span>
+        </div>
+        <div class="semana-nav">
+          <button class="btn btn-sm" id="sem-ant" aria-label="Semana anterior">‹</button>
+          <span class="semana-rango" id="sem-rango"></span>
+          <button class="btn btn-sm" id="sem-sig" aria-label="Semana siguiente">›</button>
+          <button class="btn btn-sm" id="sem-hoy">Hoy</button>
+        </div>
+      </div>
+      <div class="cal-wrap"><div class="calendario" id="calendario"></div></div>
+      <div class="cal-nota" id="cal-nota"></div>
+    </section>
+
+    <section class="tarjeta">
+      <div class="pestanas" id="pestanas" role="tablist"></div>
+      <div class="contenido-pestana" id="contenido"></div>
+    </section>
+  </main>
+
+  <dialog class="dialogo" id="dlg-rechazo">
+    <form method="dialog">
+      <h3 id="dlg-titulo">Rechazar reserva</h3>
+      <p>El residente recibirá el motivo por WhatsApp.</p>
+      <textarea id="dlg-motivo" placeholder="Ej.: El salón está en mantenimiento ese día" required></textarea>
+      <div class="dialogo-acciones">
+        <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="btn btn-peligro" value="ok">Rechazar reserva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialogo" id="dlg-responder">
+    <form method="dialog">
+      <h3 id="dlg-resp-titulo">Responder derivación</h3>
+      <p id="dlg-resp-desc">La respuesta le llega a la persona por WhatsApp, a través del asistente.</p>
+      <div class="dlg-resumen" id="dlg-resp-resumen"></div>
+      <textarea id="dlg-resp-texto" placeholder="Ej.: Hola Carla, mañana a las 10:00 pasa el plomero a revisar la fuga." required></textarea>
+      <div class="dialogo-acciones">
+        <button class="btn" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="btn btn-primario" value="ok">Enviar respuesta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="panel.js"></script>
+</body>
+</html>
