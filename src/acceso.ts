@@ -1,12 +1,12 @@
 // Acceso al panel con una clave compartida (PANEL_PASSWORD). Sin esa variable no hay login (desarrollo local).
 // Es un candado simple para la demo y el piloto; el login por usuario y condominio llega en la fase 3.
 // Rutas públicas: /api/health (monitor de Railway), /login.html, /estilos.css y POST /login.
-// Cuando exista el webhook de WhatsApp (fase 2), también debe ser público: /webhook.
+// /webhook (WhatsApp) es público a propósito: Meta no tiene la clave; ahí se valida la firma de cada mensaje.
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 
 const DIAS = 7;
-const PUBLICAS = new Set(['/api/health', '/login.html', '/estilos.css', '/login', '/logout']);
+const PUBLICAS = new Set(['/api/health', '/login.html', '/estilos.css', '/login', '/logout', '/webhook']);
 const hmac = (secreto: string, txt: string) => crypto.createHmac('sha256', secreto).update(txt).digest('hex');
 const igual = (a: string, b: string) => {
   const x = Buffer.from(a), y = Buffer.from(b);

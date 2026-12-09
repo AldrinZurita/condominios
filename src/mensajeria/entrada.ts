@@ -21,17 +21,17 @@ const LEASE_S = () => Number(process.env.ENTRADA_LEASE_S) || 180;      // pasado
 const SONDEO_MS = () => Number(process.env.COLA_SONDEO_MS) || 500;
 
 export async function encolarMensaje(
-  cond: string, p: { telefono: string; texto: string; waMessageId?: string | null; tipo?: string }, pool: Pool = obtenerPool(),
+  cond: string, p: { telefono: string; texto: string; waMessageId?: string | null; tipo?: string; estado?: 'pendiente' | 'hecho' }, pool: Pool = obtenerPool(),
 ): Promise<{ id: number | null; duplicado: boolean }> {
   const r = await enCondominio(pool, cond, async (c) => {
     const { rows } = await c.query(
       `INSERT INTO mensajes (condominio_id, telefono, direccion, texto, tipo, wa_message_id, estado_proceso)
-       VALUES (app_condominio(), $1, 'entrante', $2, $3, $4, 'pendiente')
+       VALUES (app_condominio(), $1, 'entrante', $2, $3, $4, $5)
        ON CONFLICT (wa_message_id) WHERE wa_message_id IS NOT NULL DO NOTHING RETURNING id`,
-      [normalizarTelefono(p.telefono), p.texto, p.tipo || 'texto', p.waMessageId || null]);
+      [normalizarTelefono(p.telefono), p.texto, p.tipo || 'texto', p.waMessageId || null, p.estado || 'pendiente']);
     return rows[0] ? { id: rows[0].id as number, duplicado: false } : { id: null, duplicado: true };
   });
-  if (!r.duplicado) despertador.despertar();
+  if (!r.duplicado && (p.estado || 'pendiente') === 'pendiente') despertador.despertar();
   return r;
 }
 

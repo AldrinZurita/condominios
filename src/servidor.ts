@@ -7,6 +7,7 @@ import fastifyStatic from '@fastify/static';
 import { obtenerPool } from './bd.ts';
 import { rutasApi } from './api.ts';
 import { activarAcceso } from './acceso.ts';
+import { rutasWebhook } from './webhook.ts';
 import { iniciarWorkerEntrada } from './mensajeria/entrada.ts';
 import { iniciarWorkerSalida } from './mensajeria/salida.ts';
 
@@ -15,6 +16,7 @@ export async function crearServidor() {
   activarAcceso(app);
   await app.register(fastifyStatic, { root: path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public') });
   await rutasApi(app);
+  await rutasWebhook(app);
   return app;
 }
 

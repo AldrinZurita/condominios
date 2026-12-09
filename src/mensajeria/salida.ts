@@ -9,6 +9,7 @@ import { comoWorker, crearDespertador } from './cola.ts';
 import type { HandleWorker } from './cola.ts';
 import { registrarDespertadorSalida } from '../contexto.ts';
 import * as simulador from './canales/simulador.ts';
+import * as whatsapp from './canales/whatsapp.ts';
 
 export interface Notificacion { id: number; condominio_id: string; telefono: string; texto: string | null; plantilla: string | null; parametros: any; intentos: number }
 
@@ -19,7 +20,7 @@ export interface Canal {
   enviar(c: PoolClient, n: Notificacion): Promise<{ waMessageId?: string | null } | void>;
 }
 
-const canales: Record<string, Canal> = { simulador };
+const canales: Record<string, Canal> = { simulador, whatsapp };
 export const registrarCanal = (c: Canal) => { canales[c.nombre] = c; };
 const canalActivo = () => canales[process.env.CANAL_SALIDA || 'simulador'] || simulador;
 
