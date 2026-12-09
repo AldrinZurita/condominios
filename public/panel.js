@@ -45,6 +45,7 @@ function normal(s) {
 
 async function api(ruta, opciones = {}) {
   const r = await fetch(ruta, { headers: { 'Content-Type': 'application/json' }, cache: 'no-store', ...opciones });
+  if (r.status === 401) { location.href = '/login.html'; throw new Error('Sesión requerida'); }
   const txt = await r.text();
   let json = null;
   try { json = txt ? JSON.parse(txt) : null; } catch (e) { /* respuesta no JSON */ }

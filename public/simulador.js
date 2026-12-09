@@ -92,6 +92,7 @@ async function api(ruta, opciones = {}) {
     cache: 'no-store',
     ...opciones,
   });
+  if (r.status === 401) { location.href = '/login.html'; throw new Error('Sesión requerida'); }
   if (!r.ok && r.status !== 202) throw new Error('HTTP ' + r.status);
   const txt = await r.text();
   return txt ? JSON.parse(txt) : null;

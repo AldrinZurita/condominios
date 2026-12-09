@@ -6,11 +6,13 @@ import Fastify from 'fastify';
 import fastifyStatic from '@fastify/static';
 import { obtenerPool } from './bd.ts';
 import { rutasApi } from './api.ts';
+import { activarAcceso } from './acceso.ts';
 import { iniciarWorkerEntrada } from './mensajeria/entrada.ts';
 import { iniciarWorkerSalida } from './mensajeria/salida.ts';
 
 export async function crearServidor() {
-  const app = Fastify({ logger: process.env.LOG_HTTP === '1', bodyLimit: 256 * 1024 });
+  const app = Fastify({ logger: process.env.LOG_HTTP === '1', bodyLimit: 256 * 1024, trustProxy: true });
+  activarAcceso(app);
   await app.register(fastifyStatic, { root: path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public') });
   await rutasApi(app);
   return app;
@@ -24,6 +26,7 @@ async function main() {
   const salida = iniciarWorkerSalida({ pool });
   await app.listen({ port: puerto, host: process.env.HOST || '0.0.0.0' });
   console.log(`Bot de condominios en http://localhost:${puerto}  (simulador: /  ·  panel: /panel.html)`);
+  console.log(`Acceso con clave: ${process.env.PANEL_PASSWORD ? 'sí' : 'NO (abierto; define PANEL_PASSWORD antes de publicar)'}`);
   console.log(`IA: ${process.env.LLM_PROVIDERS || process.env.LLM_PROVIDER || 'gemini'}`);
 
   // Apagado ordenado: dejar de recibir, terminar lo que está en curso, cerrar la base.
