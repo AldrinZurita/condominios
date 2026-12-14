@@ -7,6 +7,8 @@ import { prepararDemo } from './ayuda.ts';
 import { rutasWebhook } from '../src/webhook.ts';
 import { comoWorker } from '../src/mensajeria/cola.ts';
 import * as whatsapp from '../src/mensajeria/canales/whatsapp.ts';
+import * as simulador from '../src/mensajeria/canales/simulador.ts';
+import { canalPara } from '../src/mensajeria/salida.ts';
 
 const SECRETO = 'secreto-de-prueba';
 const PID = 'demo-phone-number-id';       // el que deja importarDemo en whatsapp_numeros
@@ -114,5 +116,21 @@ test('canal whatsapp: llama a la API de Meta con el número del condominio y dej
   } finally {
     globalThis.fetch = original;
     delete process.env.WHATSAPP_TOKEN;
+  }
+});
+
+test('con CANAL_SALIDA=whatsapp, los teléfonos del simulador siguen por el simulador y los que escribieron por WhatsApp, por WhatsApp', async () => {
+  process.env.CANAL_SALIDA = 'whatsapp';
+  try {
+    const r = await enviar(entrega([{ from: '59171234567', id: 'wamid.CANAL1', timestamp: '1', type: 'text', text: { body: 'hola' } }]));
+    assert.equal(r.statusCode, 200);
+    const n = (telefono: string): any => ({ id: 1, condominio_id: t.cond, telefono, texto: 'x', plantilla: null, parametros: null, intentos: 1 });
+    assert.equal(await comoWorker(t.pool, (c) => canalPara(c, n('+59171234567'))), whatsapp);
+    assert.equal(await comoWorker(t.pool, (c) => canalPara(c, n('+59170000001'))), simulador);
+    process.env.NUMEROS_WHATSAPP = '+59170000001';
+    assert.equal(await comoWorker(t.pool, (c) => canalPara(c, n('+59170000001'))), whatsapp);
+  } finally {
+    delete process.env.CANAL_SALIDA;
+    delete process.env.NUMEROS_WHATSAPP;
   }
 });

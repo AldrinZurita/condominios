@@ -22,7 +22,22 @@ export interface Canal {
 
 const canales: Record<string, Canal> = { simulador, whatsapp };
 export const registrarCanal = (c: Canal) => { canales[c.nombre] = c; };
-const canalActivo = () => canales[process.env.CANAL_SALIDA || 'simulador'] || simulador;
+const canalConfigurado = () => canales[process.env.CANAL_SALIDA || 'simulador'] || simulador;
+
+// Con CANAL_SALIDA=whatsapp, solo los teléfonos que ya escribieron por WhatsApp (tienen un mensaje con id de Meta)
+// reciben por WhatsApp. Los teléfonos del simulador y del panel (sin id de Meta) siguen saliendo por el simulador,
+// así la demo web y el bot real conviven en el mismo servidor. NUMEROS_WHATSAPP (lista separada por comas) fuerza
+// WhatsApp para números que aún no hayan escrito.
+export async function canalPara(c: PoolClient, n: Notificacion): Promise<Canal> {
+  const configurado = canalConfigurado();
+  if (configurado.nombre !== 'whatsapp') return configurado;
+  const forzados = (process.env.NUMEROS_WHATSAPP || '').split(',').map((x) => x.trim()).filter(Boolean);
+  if (forzados.includes(n.telefono)) return configurado;
+  const { rows } = await c.query(
+    `SELECT 1 FROM mensajes WHERE condominio_id = $1 AND telefono = $2 AND wa_message_id IS NOT NULL LIMIT 1`,
+    [n.condominio_id, n.telefono]);
+  return rows.length ? configurado : simulador;
+}
 
 const despertador = crearDespertador();
 registrarDespertadorSalida(() => despertador.despertar());
@@ -51,7 +66,7 @@ export async function reclamar(pool: Pool): Promise<Notificacion | null> {
 async function entregar(n: Notificacion, pool: Pool) {
   try {
     await comoWorker(pool, async (c) => {
-      const r = await canalActivo().enviar(c, n);
+      const r = await (await canalPara(c, n)).enviar(c, n);
       await c.query(
         `UPDATE notificaciones SET estado = 'enviada', enviada_en = now(), error = NULL, wa_message_id = $2 WHERE id = $1`,
         [n.id, (r && r.waMessageId) || null]);

@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 
 const DIAS = 7;
-const PUBLICAS = new Set(['/api/health', '/login.html', '/estilos.css', '/login', '/logout', '/webhook']);
+const PUBLICAS = new Set(['/api/health', '/login.html', '/estilos.css', '/login', '/logout', '/webhook', '/privacidad.html', '/eliminar-datos.html']);
 const hmac = (secreto: string, txt: string) => crypto.createHmac('sha256', secreto).update(txt).digest('hex');
 const igual = (a: string, b: string) => {
   const x = Buffer.from(a), y = Buffer.from(b);
